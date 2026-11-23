@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 164" fill="none">
-  <rect width="164" height="164" rx="38" fill="#0F1E36"/>
-  <rect x="2" y="2" width="160" height="160" rx="36" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="4"/>
-  <!-- Culinary Cloche Handle Accent -->
-  <circle cx="82" cy="24" r="7" fill="#0090FF"/>
-  <!-- Top Saber Blade / Cloche Dome -->
-  <path d="M 20 53 C 43 28, 121 28, 144 53 C 114 61, 50 61, 20 53 Z" fill="#FFFFFF"/>
-  <!-- Middle Cyan Pill -->
-  <rect x="44" y="74" width="76" height="18" rx="9" fill="#0090FF"/>
-  <!-- Bottom Saber Blade / Platter Base -->
-  <path d="M 20 113 C 50 105, 114 105, 144 113 C 121 138, 43 138, 20 113 Z" fill="#FFFFFF"/>
+  <rect width="164" height="164" rx="38" fill="#0C1E36"/>
+  <rect x="2" y="2" width="160" height="160" rx="36" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="3"/>
+  <!-- Scarlet Culinary Cloche Finial Handle -->
+  <path d="M 82 21 C 87.5 21, 91.5 25, 91.5 30 C 91.5 33.4, 89.2 36.2, 86.5 37.8 L 87 43.5 L 77 43.5 L 77.5 37.8 C 74.8 36.2, 72.5 33.4, 72.5 30 C 72.5 25, 76.5 21, 82 21 Z" fill="#F43F5E"/>
+  <!-- Upper Culinary Cloche Dome (Saber Upper Blade Sweep) -->
+  <path d="M 26 87 C 28 53, 52 41, 82 41 C 112 41, 136 53, 138 87 C 110 92, 54 92, 26 87 Z" fill="#FFFFFF"/>
+  <!-- Polished Metallic Cloche Highlight Arc -->
+  <path d="M 45 75 C 49 61, 59 53, 71 50.5" stroke="#0C1E36" stroke-width="6" stroke-linecap="round"/>
+  <!-- Signature Saber Sky-Blue Horizon Pill / Serving Tray Rim -->
+  <rect x="34" y="99" width="96" height="15" rx="7.5" fill="#38BDF8"/>
+  <!-- Bottom Saber Curved Blade / Serving Platter Base -->
+  <path d="M 20 122 C 52 115, 112 115, 144 122 C 122 143, 42 143, 20 122 Z" fill="#FFFFFF"/>
 </svg>
