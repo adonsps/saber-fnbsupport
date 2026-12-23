@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { MotionProvider } from '@/components/MotionProvider';
 import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 import { SaberWorkspaceBar } from '@/components/SaberWorkspaceBar';
 
-const fraunces = Fraunces({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ['latin'],
-  variable: '--font-fraunces',
+  variable: '--font-bricolage',
   display: 'swap',
-  axes: ['opsz', 'SOFT'],
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -51,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${fraunces.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable} overflow-x-clip`}
+      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable} overflow-x-clip`}
     >
       <body className="min-h-screen bg-sky-50 font-sans text-ink-primary antialiased selection:bg-scarlet-600/15 selection:text-scarlet-600 overflow-x-clip">
         <MotionProvider>

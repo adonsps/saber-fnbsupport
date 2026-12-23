@@ -19,11 +19,10 @@ const config: Config = {
           'sans-serif',
         ],
         serif: [
-          'var(--font-fraunces)',
-          '"New York"',
-          'ui-serif',
-          'Georgia',
-          'serif',
+          'var(--font-bricolage)',
+          'var(--font-jakarta)',
+          'system-ui',
+          'sans-serif',
         ],
         mono: [
           'var(--font-jetbrains)',
