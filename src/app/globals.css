@@ -12,9 +12,9 @@
  * ============================================================================ */
 :root {
   /* Typography Families (Gate 48: declared only in :root) */
-  --font-display: "New York", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
-  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-bricolage), var(--font-jakarta), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-body: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "SF Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Hallmark Typographic Scale (layout.md § 2, fluid <= 2.5x ratio) */
   --text-display: clamp(2.25rem, 1.55rem + 2.4vw, 3.75rem);
@@ -25,39 +25,39 @@
   --text-md: 1rem;
   --text-sm: 0.875rem;
 
-  /* 60% Sky Blue Ground & Tinted Surfaces */
-  --surface: #F0F7FF;
-  --bg-grouped-primary: #F0F7FF;
+  /* 60% Sky Blue Ground & Tinted Surfaces (Refined Porcelain-Sky & Slate-Sky Hairlines) */
+  --surface: #F4F8FC;
+  --bg-grouped-primary: #F4F8FC;
   --bg-grouped-secondary: #FFFFFF;
-  --bg-grouped-tertiary: #E0F2FE;
+  --bg-grouped-tertiary: #E6F1FA;
   --bg-elevated-sheet: #FFFFFF;
-  --sky-50: #F0F7FF;
-  --sky-100: #E0F2FE;
-  --sky-200: #BAE6FD;
+  --sky-50: #F4F8FC;
+  --sky-100: #E6F1FA;
+  --sky-200: #D5E3F0;
   --sky-600: #0284C7;
   --sky-900: #0C4A6E;
 
   /* 30% Cloud White Structural Surfaces */
   --cloud-surface: #FFFFFF;
   --cloud-elevated: #FAFCFF;
-  --dark-surface: #0C1E36;
-  --dark-surface-ink: #F0F7FF;
-  --backdrop-dim: rgba(12, 30, 54, 0.42);
-  --backdrop-solid: rgba(12, 30, 54, 0.78);
+  --dark-surface: #0B1B32;
+  --dark-surface-ink: #F4F8FC;
+  --backdrop-dim: rgba(11, 27, 50, 0.42);
+  --backdrop-solid: rgba(11, 27, 50, 0.78);
 
-  /* 10% Scarlet Red Signal & Status Accents */
-  --accent: #E11D48;
-  --accent-hover: #BE123C;
-  --accent-ink: #0C1E36;
+  /* 10% Culinary Crimson Scarlet Signal & Status Accents */
+  --accent: #D91B42;
+  --accent-hover: #B41436;
+  --accent-ink: #0B1B32;
   --button-accent-ink: #FFFFFF;
-  --signal-red: #E11D48;
-  --signal-green: #1D7D32;
-  --signal-amber: #B25000;
+  --signal-red: #D91B42;
+  --signal-green: #16794B;
+  --signal-amber: #B45309;
 
-  /* WCAG AAA/AA Ink Hierarchy on Sky Blue & Cloud White */
-  --label-primary: #0C1E36;
-  --label-secondary: #3D5A80;
-  --label-tertiary: #526D82;
+  /* WCAG AAA/AA Ink Hierarchy on Porcelain-Sky & Cloud White */
+  --label-primary: #0B1B32;
+  --label-secondary: #425B76;
+  --label-tertiary: #5A7189;
 
   /* Borders & Elevation Shadows (F24: defined edge or subtle offset shadow) */
   --separator-hairline: rgba(2, 132, 199, 0.16);
@@ -141,8 +141,8 @@ dd {
 .hig-large-title {
   font-family: var(--font-display);
   font-size: var(--text-display);
-  line-height: 1.06;
-  letter-spacing: -0.026em;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   font-weight: 700;
   font-optical-sizing: auto;
   text-wrap: balance;
@@ -152,7 +152,7 @@ dd {
   font-family: var(--font-display);
   font-size: var(--text-display-s);
   line-height: 1.08;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.026em;
   font-weight: 700;
   text-wrap: balance;
 }
@@ -161,8 +161,8 @@ dd {
 .hig-title-2 {
   font-family: var(--font-display);
   font-size: var(--text-section);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.026em;
   font-weight: 700;
   font-optical-sizing: auto;
   text-wrap: balance;
