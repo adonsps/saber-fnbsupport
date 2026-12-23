@@ -1,12 +1,17 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CaretDown, CookingPot, SignIn, SignOut, User } from '@phosphor-icons/react';
 import { Button, Badge } from '@/components/ui';
+import { Link000 } from '@/components/ui/skiper-ui/skiper40';
 import { formatIdr } from '@/lib/utils';
 import { triggerCausalHaptic } from '@/lib/apple-motion';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export interface PortalMerchantSummary {
   id: string;
@@ -33,6 +38,24 @@ interface PortalLandingClientProps {
   whatsappReady: boolean;
 }
 
+const DIRECT_FLOW_STEPS = [
+  {
+    num: '01',
+    title: 'Scan QR di meja',
+    detail: 'Tamu membuka kamera ponsel dan langsung melihat katalog menu aktif tanpa instal aplikasi.',
+  },
+  {
+    num: '02',
+    title: 'Pesan dan bayar QRIS',
+    detail: 'Pesanan dikirim beserta bukti transfer QRIS atau pilihan bayar tunai langsung ke kasir.',
+  },
+  {
+    num: '03',
+    title: 'Masuk antrean dapur',
+    detail: 'Tiket muncul seketika di layar kasir dan status masak terkirim otomatis lewat WhatsApp.',
+  },
+];
+
 export function PortalLandingClient({
   activeMerchant,
   authenticatedMerchant,
@@ -41,7 +64,88 @@ export function PortalLandingClient({
   whatsappReady,
 }: PortalLandingClientProps) {
   const router = useRouter();
+  const rootRef = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      // 1. Hero staggered editorial entrance
+      gsap.from('[data-gsap-hero]', {
+        y: 20,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      // 2. Gentle scroll-scrubbed parallax on hero photography
+      gsap.fromTo(
+        '[data-gsap-hero-bg]',
+        { yPercent: -3, scale: 1.07 },
+        {
+          yPercent: 7,
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '[data-gsap-hero-stage]',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      );
+
+      // 3. Direct 3-step flow reveal
+      gsap.from('[data-gsap-flow-item]', {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-gsap-flow]',
+          start: 'top 86%',
+          once: true,
+        },
+      });
+
+      // 4. Workspace modules heading + rows reveal
+      gsap.from('[data-gsap-module-intro]', {
+        y: 18,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-gsap-modules]',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-gsap-row]', {
+        y: 20,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.09,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-gsap-modules]',
+          start: 'top 82%',
+          once: true,
+        },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleSwitchScope = async (slug: string, redirectTo?: string) => {
     triggerCausalHaptic(8);
@@ -157,21 +261,23 @@ export function PortalLandingClient({
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8 lg:pt-12">
-      {/* Stage Hero — 12-Column Asymmetric Split with Seamless Culinary & Smartphone Background */}
+    <div ref={rootRef} className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8 lg:pt-12">
+      {/* Stage Hero — 12-Column Asymmetric Split with GSAP Parallax Dining Backdrop */}
       <section
+        data-gsap-hero-stage
         aria-labelledby="hero-heading"
         className="relative overflow-hidden rounded-3xl border border-sky-200/90 bg-cloud px-6 py-10 shadow-sm sm:px-10 sm:py-14 lg:p-12"
       >
         {/* Ambient Lifestyle Visual — Smartphone & Gourmet Plate seamless background */}
         <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden">
           <img
+            data-gsap-hero-bg
             src="/hero-bg.webp"
             alt="Sajian kuliner di atas piring dan smartphone untuk pesan menu digital"
             width={1376}
             height={768}
             fetchPriority="high"
-            className="h-full w-full object-cover object-right lg:object-[82%_center]"
+            className="h-full w-full object-cover object-right will-change-transform lg:object-[82%_center]"
           />
           {/* Seamless scrim: pure cloud white ground for left text, smoothly revealing the physical dining scene on the right */}
           <div className="absolute inset-0 bg-gradient-to-r from-cloud via-cloud/90 to-transparent lg:from-cloud lg:via-cloud/80 lg:to-transparent" />
@@ -181,15 +287,15 @@ export function PortalLandingClient({
         <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Headline, Subhead, CTA Buttons, and 2-Sided Quick Show */}
           <div className="min-w-0 lg:col-span-7">
-            <h1 id="hero-heading" className="apple-display text-ink-primary">
+            <h1 data-gsap-hero id="hero-heading" className="apple-display text-ink-primary">
               Pesanan meja langsung masuk ke dapur.
             </h1>
 
-            <p className="hig-body mt-5 max-w-[48ch] text-ink-secondary">
+            <p data-gsap-hero className="hig-body mt-5 max-w-[48ch] text-ink-secondary">
               Tanpa potongan komisi. Tamu pesan dan bayar QRIS langsung dari browser.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div data-gsap-hero className="mt-8 flex flex-wrap items-center gap-3">
               {authenticatedMerchant ? (
                 <>
                   <Button
@@ -267,7 +373,11 @@ export function PortalLandingClient({
 
             {/* Quick Show 2 Sisi — Integrated directly into the action flow */}
             {!authenticatedMerchant && (
-              <div id="quick-show" className="mt-8 rounded-2xl border border-sky-200/90 bg-cloud/95 p-5 shadow-sm backdrop-blur-sm sm:p-6">
+              <div
+                data-gsap-hero
+                id="quick-show"
+                className="mt-8 rounded-2xl border border-sky-200/90 bg-cloud/95 p-5 shadow-sm backdrop-blur-sm sm:p-6"
+              >
                 <div className="flex items-center justify-between gap-3 border-b border-sky-100 pb-3">
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-ink-secondary">Simulasi langsung 2 sisi</p>
@@ -312,7 +422,10 @@ export function PortalLandingClient({
           {/* Right Column: Open dining visual with contextual annotation or Active Store Pass */}
           <div className="min-w-0 lg:col-span-5">
             {authenticatedMerchant ? (
-              <div className="overflow-hidden rounded-2xl border border-sky-200 bg-cloud/95 shadow-sm backdrop-blur-sm">
+              <div
+                data-gsap-hero
+                className="overflow-hidden rounded-2xl border border-sky-200 bg-cloud/95 shadow-sm backdrop-blur-sm"
+              >
                 <div className="p-6">
                   <div className="flex items-start justify-between gap-4 border-b border-sky-100 pb-4">
                     <div className="min-w-0">
@@ -401,12 +514,49 @@ export function PortalLandingClient({
         </div>
       </section>
 
-      {/* Ruang Kerja Restoran — Asymmetric 4+8 Split with Hairline Disclosure Rows (Rule of 3) */}
+      {/* Alur Pesan Langsung — 3-Column Hairline Flow with GSAP ScrollTrigger */}
       <section
+        data-gsap-flow
+        aria-labelledby="alur-langsung-heading"
+        className="mt-14 border-t border-sky-200 pt-12"
+      >
+        <h2 id="alur-langsung-heading" className="sr-only">
+          Alur pemesanan meja langsung
+        </h2>
+        <ol className="grid grid-cols-1 divide-y divide-sky-200 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {DIRECT_FLOW_STEPS.map((item, idx) => (
+            <li
+              key={item.num}
+              data-gsap-flow-item
+              className={
+                idx === 0
+                  ? 'py-5 md:py-0 md:pr-8'
+                  : idx === 1
+                  ? 'py-5 md:px-8 md:py-0'
+                  : 'py-5 md:py-0 md:pl-8'
+              }
+            >
+              <span className="font-mono text-sm font-semibold tabular-nums text-scarlet-600">
+                {item.num}
+              </span>
+              <h3 className="mt-2 text-lg font-bold text-ink-primary">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+                {item.detail}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Ruang Kerja Restoran — Asymmetric 4+8 Split with Hairline Disclosure Rows & Skiper40 Links */}
+      <section
+        data-gsap-modules
         aria-labelledby="modul-pengelolaan-heading"
         className="mt-16 grid grid-cols-1 gap-8 border-t border-sky-200 pt-14 lg:grid-cols-12 lg:gap-12"
       >
-        <div className="lg:col-span-4">
+        <div data-gsap-module-intro className="lg:col-span-4">
           <h2 id="modul-pengelolaan-heading" className="hig-title-2 text-ink-primary">
             Tiga ruang kerja utama.
           </h2>
@@ -418,7 +568,7 @@ export function PortalLandingClient({
         <div className="lg:col-span-8">
           <div className="divide-y divide-sky-200 rounded-2xl border border-sky-200 bg-cloud">
             {coreModuleGroups.map((group) => (
-              <details key={group.id} className="group">
+              <details key={group.id} data-gsap-row className="group">
                 <summary
                   onPointerDown={() => triggerCausalHaptic(5)}
                   className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 select-none hover:bg-sky-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600 [&::-webkit-details-marker]:hidden"
@@ -453,21 +603,28 @@ export function PortalLandingClient({
                     ))}
                   </dl>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-sky-100 pt-4">
-                    {group.actions.map((act, idx) => (
-                      <Link
-                        key={act.route}
-                        href={act.route}
-                        onPointerDown={() => triggerCausalHaptic(6)}
-                        className={
-                          idx === 0
-                            ? 'apple-interactive inline-flex min-h-[42px] items-center whitespace-nowrap rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-semibold text-ink-primary hover:bg-sky-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 motion-safe:transition-colors'
-                            : 'apple-interactive inline-flex min-h-[42px] items-center whitespace-nowrap px-3 py-2 text-sm font-medium text-sky-700 underline-offset-4 hover:text-sky-900 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600'
-                        }
-                      >
-                        {act.label}
-                      </Link>
-                    ))}
+                  <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-sky-100 pt-4">
+                    {group.actions.map((act, idx) =>
+                      idx === 0 ? (
+                        <Link
+                          key={act.route}
+                          href={act.route}
+                          onPointerDown={() => triggerCausalHaptic(6)}
+                          className="apple-interactive inline-flex min-h-[42px] items-center whitespace-nowrap rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-semibold text-ink-primary hover:bg-sky-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 motion-safe:transition-colors"
+                        >
+                          {act.label}
+                        </Link>
+                      ) : (
+                        <Link000
+                          key={act.route}
+                          href={act.route}
+                          onPointerDown={() => triggerCausalHaptic(6)}
+                          className="min-h-[42px] px-1 py-2 text-sm font-medium text-sky-700 hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                        >
+                          {act.label}
+                        </Link000>
+                      )
+                    )}
                   </div>
                 </div>
               </details>
@@ -476,27 +633,36 @@ export function PortalLandingClient({
         </div>
       </section>
 
-      {/* Colophon Footer */}
+      {/* Colophon Footer with Skiper40 Kinetic Underline Links */}
       <footer className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-sky-200 py-8 text-sm text-ink-secondary sm:flex-row sm:items-center">
         <p className="font-medium text-ink-primary">
           Saber Culinary · Pesan meja QR dan kasir dapur langsung
         </p>
         <div className="flex flex-wrap items-center gap-6">
-          <Link
+          <Link000
             href={`/${demoMerchant.slug}?table=Demo`}
-            className="hover:text-ink-primary hover:underline"
+            className="py-1 text-ink-secondary hover:text-ink-primary"
           >
             Menu Contoh
-          </Link>
-          <Link href="/cashier/orders" className="hover:text-ink-primary hover:underline">
+          </Link000>
+          <Link000
+            href="/cashier/orders"
+            className="py-1 text-ink-secondary hover:text-ink-primary"
+          >
             Kasir &amp; Dapur
-          </Link>
-          <Link href="/onboarding?mode=new" className="hover:text-ink-primary hover:underline">
+          </Link000>
+          <Link000
+            href="/onboarding?mode=new"
+            className="py-1 text-ink-secondary hover:text-ink-primary"
+          >
             Buat Akun Toko
-          </Link>
-          <Link href="/login" className="hover:text-ink-primary hover:underline">
+          </Link000>
+          <Link000
+            href="/login"
+            className="py-1 text-ink-secondary hover:text-ink-primary"
+          >
             Masuk
-          </Link>
+          </Link000>
         </div>
       </footer>
     </div>
